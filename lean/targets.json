@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "fa6cc0f415b3c918ae93e1419dc3ef65e208b6ff145f047b89b1ed931b1b4773",
-      "source": {
-        "revision": "ce5f9e7ac1dba7f266cc7220669cbfd6f9926041",
-        "path": "README.md",
-        "sha256": "434f64151bd1fdff50c20832e05b8ba616ada3567843be8b39be0ade45a257eb",
-        "authors": [
-          "Yifeng Li"
-        ],
-        "locator": "Section 15, page 32, question (2)",
-        "prior_credit": "Basu, Brakensiek, Kothari and Putterman asked for linear size in the qubit setting. Koide and Li obtained bounds that are linear at fixed dimension. Li also gave one construction for all dimensions with a logarithmic factor."
-      },
       "reading": {
         "en": {
           "statement": "Is there an absolute $C>0$ such that for every integer $n\\ge2$, every weight $w$ on $[n]$ and every $0<\\varepsilon<1$, one can choose a weight $u$ on $[n]$ with $u_{ij}=0$ whenever $w_{ij}=0$ and $|\\{(i,j):i<j,\\ u_{ij}\\ne0\\}|\\le Cn/\\varepsilon^2$, so that the same $u$ satisfies $(1-\\varepsilon)H_w^{(p)}\\preceq H_u^{(p)}\\preceq (1+\\varepsilon)H_w^{(p)}$ for every integer $p\\ge2$?",
@@ -35,7 +23,43 @@
           "title": "同时适用于所有局部维数的线性规模量子割稀疏图",
           "value": "这将判定当每个位置的能级数任意增加时，能否用同一组稀疏的两体相互作用近似保留每个量子态的能量。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The zero graph forces a zero output. Constant vectors have zero energy. On two sites with unit edge weight and two levels the basis vector supported on the word zero one has energy one. Counting both orientations or dropping the factor one half would double this value.",
+        "correspondence": {
+          "conclusion": "A swap permutes the configurations and is its own inverse. It is therefore a self-adjoint unitary. Squaring the identity minus the swap gives twice the identity minus twice the swap. Half the sum of squared amplitude differences is thus exactly its quadratic form for the identity minus the swap.",
+          "correspondence": "Summing the forms over the strict upper triangle gives the Hamiltonian form of Definition 2.4. For Hermitian matrices, both operator differences are positive semidefinite exactly when both real inequalities hold at every complex vector. No normalization or common eigenbasis is needed. The earlier question in the Cayley paper uses only the upper triangle, so reflecting that triangle into a symmetric weight and ignoring unused entries preserves the question. Dimensions zero and one there give trivial forms.",
+          "definitions": "The indices are the natural numbers below the number of sites. The support filter counts nonzero entries strictly above the diagonal as in Definition 2.1. Configurations are functions to the local alphabet. Pulling a configuration back by the transposition exchanges exactly the two coordinates of Definition 2.2.",
+          "hypotheses": "The two weight functions are real, symmetric and nonnegative with zero diagonal. Every original zero remains zero. Neither connectivity nor a lower bound on positive entries is imposed. The support count is cast to the reals before comparison.",
+          "reviewer": "site-review-3sx-7OiMfyc0EOs9epQhkyqC8KAJRpSmZOeqRXAEkpI",
+          "scope": "Only the simultaneous sparsifier question in Section 15. Corollary 4.2 explains an equivalent test but the target keeps the full dimension quantifier. The separate request for the best comparison constant is outside this point.",
+          "source_statement": "The universal constant comes first, then the size, original weight and accuracy, then a single reweighting, then every local dimension and every amplitude vector. Taking the constant positive is equivalent since it can always be enlarged."
+        },
+        "dependencies": "Mathlib supplies finite sums, permutations and the complex norm. Weight validity, edge count and energy are defined independently in the file.",
+        "domains": "Both sizes are natural numbers at least two. The tolerance lies strictly between zero and one. The denominator is positive and all configuration sums are finite.",
+        "evidence": {
+          "audit_sha256": "fda0cff492fb993a80e9d2a5c6646d1443ebe7180c2210352b27f2db0bdc0572",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0f1c9325a6c325802588e3cd39029fee2cd9145ecf0bec2d25614f99c1124c3a"
+        },
+        "nonvacuity": "The unit edge is a valid input and deleting it violates the lower bound on that basis vector. A nonsymmetric matrix supported on just one ordered pair is excluded.",
+        "preparer": "site-publication-ce5f9e7ac1dba7f266cc7220669cbfd6f9926041",
+        "reviewer": "site-review-3sx-7OiMfyc0EOs9epQhkyqC8KAJRpSmZOeqRXAEkpI",
+        "source_sha256": "434f64151bd1fdff50c20832e05b8ba616ada3567843be8b39be0ade45a257eb",
+        "target_digest": "fa6cc0f415b3c918ae93e1419dc3ef65e208b6ff145f047b89b1ed931b1b4773"
+      },
+      "source": {
+        "authors": [
+          "Yifeng Li"
+        ],
+        "locator": "Section 15, page 32, question (2)",
+        "path": "README.md",
+        "prior_credit": "Basu, Brakensiek, Kothari and Putterman asked for linear size in the qubit setting. Koide and Li obtained bounds that are linear at fixed dimension. Li also gave one construction for all dimensions with a logarithmic factor.",
+        "revision": "ce5f9e7ac1dba7f266cc7220669cbfd6f9926041",
+        "sha256": "434f64151bd1fdff50c20832e05b8ba616ada3567843be8b39be0ade45a257eb"
+      },
+      "state": "ready",
+      "target_digest": "fa6cc0f415b3c918ae93e1419dc3ef65e208b6ff145f047b89b1ed931b1b4773"
     }
   }
 }
