@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "an absolute constant $C$",
+      "id": "constant",
+      "lean_fragment": "∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every weight $w$ on $[n]$",
+      "id": "graph",
+      "lean_fragment": "(∀ i, w i i = 0) ∧ ∀ i j, w i j = w j i ∧ 0 ≤ w i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every $0 < \\varepsilon < 1$",
+      "id": "tolerance",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε → ε < 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a weight $w'$ on $[n]$",
+      "id": "choice",
+      "lean_fragment": "∃ u : Fin n → Fin n → ℝ, qCutWeight u ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$w'_{ij} = 0$ whenever $w_{ij} = 0$",
+      "id": "zeros",
+      "lean_fragment": "∀ i j, w i j = 0 → u i j = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\mathrm{supp}(w') \\le Cn/\\varepsilon^2$",
+      "id": "support",
+      "lean_fragment": "(qCutEdges u : ℝ) ≤ C * n / ε ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $p \\ge 2$",
+      "id": "dimension",
+      "lean_fragment": "∀ p : ℕ, 2 ≤ p → ∀ ψ : (Fin n → Fin p) → ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H_w^{(p)}",
+      "id": "swaps",
+      "lean_fragment": "w i j * ((∑ x, ‖ψ x - ψ (x ∘ Equiv.swap i j)‖ ^ 2) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(1 - \\varepsilon)H_w^{(p)} \\preceq H_{w'}^{(p)}",
+      "id": "lower",
+      "lean_fragment": "(1 - ε) * qCutEnergy w ψ ≤ qCutEnergy u ψ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H_{w'}^{(p)} \\preceq (1 + \\varepsilon)H_w^{(p)}",
+      "id": "upper",
+      "lean_fragment": "qCutEnergy u ψ ≤ (1 + ε) * qCutEnergy w ψ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ce5f9e7ac1dba7f266cc7220669cbfd6f9926041",
+  "reading": {
+    "en": {
+      "contribution": "The formulation tests energy directly on complex amplitudes. It counts each retained pair once and chooses the new weights before the dimension and the state.",
+      "credit": "Li poses the simultaneous question. Basu and coauthors studied the qubit problem, and Koide and Li obtained bounds for bounded local dimension.",
+      "motivation": "A dense network couples many pairs of sites by swaps. Can we keep only a linear number of couplings at fixed accuracy and use exactly the same ones for every number of local levels?",
+      "statement": "Is there an absolute $C>0$ such that for every integer $n\\ge2$, every weight $w$ on $[n]$ and every $0<\\varepsilon<1$, one can choose a weight $u$ on $[n]$ with $u_{ij}=0$ whenever $w_{ij}=0$ and $|\\{(i,j):i<j,\\ u_{ij}\\ne0\\}|\\le Cn/\\varepsilon^2$, so that the same $u$ satisfies $(1-\\varepsilon)H_w^{(p)}\\preceq H_u^{(p)}\\preceq (1+\\varepsilon)H_w^{(p)}$ for every integer $p\\ge2$?",
+      "title": "Linear size quantum cut sparsifiers for all local dimensions at once"
+    },
+    "zh": {
+      "contribution": "直接用复振幅检验能量。每个保留的位置对只计一次，并且在给定维数与量子态之前就选定新权重。",
+      "credit": "Li 提出同时覆盖所有维数的问题。Basu 等人研究了量子比特问题，Koide 和 Li 分别给出局部维数有界时的结果。",
+      "motivation": "稠密网络中的许多位置对通过交换作用耦合。精度固定时，能否只保留线性数量的耦合，并在局部能级数改变时仍使用同一组耦合？",
+      "statement": "是否存在绝对常数 $C>0$，使得对每个整数 $n\\ge2$、每个 $[n]$ 上的权矩阵 $w$ 和每个 $0<\\varepsilon<1$，都能在 $[n]$ 上选出一个权矩阵 $u$，满足当 $w_{ij}=0$ 时 $u_{ij}=0$，且 $|\\{(i,j):i<j,\\ u_{ij}\\ne0\\}|\\le Cn/\\varepsilon^2$，并使这同一个 $u$ 对所有整数 $p\\ge2$ 同时满足 $(1-\\varepsilon)H_w^{(p)}\\preceq H_u^{(p)}\\preceq (1+\\varepsilon)H_w^{(p)}$？",
+      "title": "同时适用于所有局部维数的线性规模量子割稀疏图"
+    }
+  },
+  "repository": "lean4human/L4H-20261228-062532-6A3F-SimultaneousLinearSizeQuantumCutSparsifiers",
+  "review_scope": {
+    "boundary_cases": "The zero graph forces a zero output. Constant vectors have zero energy. On two sites with unit edge weight and two levels the basis vector supported on the word zero one has energy one. Counting both orientations or dropping the factor one half would double this value.",
+    "correspondence": {
+      "conclusion": "A swap permutes the configurations and is its own inverse. It is therefore a self-adjoint unitary. Squaring the identity minus the swap gives twice the identity minus twice the swap. Half the sum of squared amplitude differences is thus exactly its quadratic form for the identity minus the swap.",
+      "correspondence": "Summing the forms over the strict upper triangle gives the Hamiltonian form of Definition 2.4. For Hermitian matrices, both operator differences are positive semidefinite exactly when both real inequalities hold at every complex vector. No normalization or common eigenbasis is needed. The earlier question in the Cayley paper uses only the upper triangle, so reflecting that triangle into a symmetric weight and ignoring unused entries preserves the question. Dimensions zero and one there give trivial forms.",
+      "definitions": "The indices are the natural numbers below the number of sites. The support filter counts nonzero entries strictly above the diagonal as in Definition 2.1. Configurations are functions to the local alphabet. Pulling a configuration back by the transposition exchanges exactly the two coordinates of Definition 2.2.",
+      "hypotheses": "The two weight functions are real, symmetric and nonnegative with zero diagonal. Every original zero remains zero. Neither connectivity nor a lower bound on positive entries is imposed. The support count is cast to the reals before comparison.",
+      "reviewer": "site-review-3sx-7OiMfyc0EOs9epQhkyqC8KAJRpSmZOeqRXAEkpI",
+      "scope": "Only the simultaneous sparsifier question in Section 15. Corollary 4.2 explains an equivalent test but the target keeps the full dimension quantifier. The separate request for the best comparison constant is outside this point.",
+      "source_statement": "The universal constant comes first, then the size, original weight and accuracy, then a single reweighting, then every local dimension and every amplitude vector. Taking the constant positive is equivalent since it can always be enlarged."
+    },
+    "dependencies": "Mathlib supplies finite sums, permutations and the complex norm. Weight validity, edge count and energy are defined independently in the file.",
+    "domains": "Both sizes are natural numbers at least two. The tolerance lies strictly between zero and one. The denominator is positive and all configuration sums are finite.",
+    "nonvacuity": "The unit edge is a valid input and deleting it violates the lower bound on that basis vector. A nonsymmetric matrix supported on just one ordered pair is excluded.",
+    "preparer": "site-publication-ce5f9e7ac1dba7f266cc7220669cbfd6f9926041",
+    "reviewer": "site-review-3sx-7OiMfyc0EOs9epQhkyqC8KAJRpSmZOeqRXAEkpI",
+    "source_sha256": "434f64151bd1fdff50c20832e05b8ba616ada3567843be8b39be0ade45a257eb",
+    "target_digest": "fa6cc0f415b3c918ae93e1419dc3ef65e208b6ff145f047b89b1ed931b1b4773"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yifeng Li"
+    ],
+    "locator": "Section 15, page 32, question (2)",
+    "path": "README.md",
+    "prior_credit": "Basu, Brakensiek, Kothari and Putterman asked for linear size in the qubit setting. Koide and Li obtained bounds that are linear at fixed dimension. Li also gave one construction for all dimensions with a logarithmic factor.",
+    "revision": "ce5f9e7ac1dba7f266cc7220669cbfd6f9926041",
+    "sha256": "434f64151bd1fdff50c20832e05b8ba616ada3567843be8b39be0ade45a257eb"
+  },
+  "source_digest": "434f64151bd1fdff50c20832e05b8ba616ada3567843be8b39be0ade45a257eb",
+  "sources": {
+    "README.md": {
+      "sha256": "434f64151bd1fdff50c20832e05b8ba616ada3567843be8b39be0ade45a257eb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Logic.Equiv.Basic\n\nopen scoped Classical\n\ndef qCutWeight {n : ℕ} (w : Fin n → Fin n → ℝ) : Prop :=\n  (∀ i, w i i = 0) ∧ ∀ i j, w i j = w j i ∧ 0 ≤ w i j\n\nnoncomputable def qCutEdges {n : ℕ} (w : Fin n → Fin n → ℝ) : ℕ :=\n  (Finset.univ.filter (fun e : Fin n × Fin n => e.1 < e.2 ∧ w e.1 e.2 ≠ 0)).card\n\nnoncomputable def qCutEnergy {n p : ℕ} (w : Fin n → Fin n → ℝ)\n    (ψ : (Fin n → Fin p) → ℂ) : ℝ :=\n  ∑ i, ∑ j, if i < j then\n    w i j * ((∑ x, ‖ψ x - ψ (x ∘ Equiv.swap i j)‖ ^ 2) / 2)\n  else 0\n\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n →\n    ∀ w : Fin n → Fin n → ℝ, qCutWeight w →\n    ∀ ε : ℝ, 0 < ε → ε < 1 →\n    ∃ u : Fin n → Fin n → ℝ, qCutWeight u ∧\n      (∀ i j, w i j = 0 → u i j = 0) ∧\n      (qCutEdges u : ℝ) ≤ C * n / ε ^ 2 ∧\n      ∀ p : ℕ, 2 ≤ p → ∀ ψ : (Fin n → Fin p) → ℂ,\n        (1 - ε) * qCutEnergy w ψ ≤ qCutEnergy u ψ ∧\n        qCutEnergy u ψ ≤ (1 + ε) * qCutEnergy w ψ\n",
+    "state": "preparing",
+    "target_digest": "fa6cc0f415b3c918ae93e1419dc3ef65e208b6ff145f047b89b1ed931b1b4773"
+  },
+  "target_id": "proposition"
+}

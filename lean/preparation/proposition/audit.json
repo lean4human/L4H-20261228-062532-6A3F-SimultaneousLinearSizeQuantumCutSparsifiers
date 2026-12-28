@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n equal to two the scale remains positive; neither an empty graph nor zero tolerance is used to infer a constant.",
+      "clause": "constant",
+      "conclusion": "The upper support bound holds with this one constant for every allowed input.",
+      "definitions": "C bounds the number of retained unordered edges after division by the common n over epsilon squared scale.",
+      "dependencies": "The scaling uses ordered real arithmetic and the finite count of strict upper triangle entries.",
+      "hypotheses": "Requiring C to be positive is harmless, since increasing it preserves the bound for positive n and epsilon.",
+      "nonvacuity": "The single positive edge example requires one retained edge for every admissible epsilon.",
+      "quantifiers": "The same real C is fixed before the universally quantified site count, weights and accuracy.",
+      "scope_and_credit": "The dimension independent constant is in Li Section 15 question two and in the companion questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero matrix and disconnected graphs both satisfy the weight conditions.",
+      "clause": "graph",
+      "conclusion": "The same definition yields a valid weighted graph for the input and for the sparsifying output.",
+      "definitions": "qCutWeight requires a symmetric, entrywise nonnegative real matrix with every diagonal entry zero.",
+      "dependencies": "Finite indexing and real equality express the pointwise conditions of Definition 2.1.",
+      "hypotheses": "No connectivity, regularity or positive lower bound on retained weights is imposed.",
+      "nonvacuity": "An off-diagonal unit edge with both symmetric entries set is another admissible graph.",
+      "quantifiers": "For every natural n at least two, the universal weight w ranges over matrices on Fin n.",
+      "scope_and_credit": "Li Definition 2.1 fixes this convention, which is equivalent to keeping only the upper triangle in the companion formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Neither zero error nor epsilon equal to one belongs to the stated domain.",
+      "clause": "tolerance",
+      "conclusion": "The same epsilon governs the edge count and the lower and upper energy factors.",
+      "definitions": "The strict interval is encoded by separate lower and upper hypotheses on epsilon.",
+      "dependencies": "Only ordered real arithmetic and ordinary squaring enter the accuracy parameter.",
+      "hypotheses": "The positive lower bound makes its square positive, and the upper bound makes one minus epsilon positive.",
+      "nonvacuity": "One half is an admissible tolerance and gives a strictly positive lower factor.",
+      "quantifiers": "The real tolerance is universally quantified after w and before choosing the reweighting.",
+      "scope_and_credit": "The two strict inequalities are printed in Li question two and retained in both translations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the zero graph the zero output satisfies the energy comparisons and the support constraint.",
+      "clause": "choice",
+      "conclusion": "A successful witness provides one reweighting for every dimension and every state.",
+      "definitions": "The witness is a real weight matrix on the same finite vertex set as the original graph.",
+      "dependencies": "No property of a particular solver or of a chosen dimension enters the data type of u.",
+      "hypotheses": "The witness must satisfy qCutWeight and the separate edge inclusion property.",
+      "nonvacuity": "On the single-edge graph deleting the only edge would violate the positive lower comparison.",
+      "quantifiers": "The existence of u is quantified once between the input hypotheses and the universal dimension and vector.",
+      "scope_and_credit": "This order distinguishes Li question two from the fixed-range theorems of Li and Koide.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the diagonal the condition already follows from qCutWeight; isolated vertices remain isolated.",
+      "clause": "zeros",
+      "conclusion": "The witness may drop an existing edge but may not add a new pair outside the input support.",
+      "definitions": "It means every new positive edge must already have positive weight in the original matrix.",
+      "dependencies": "The condition uses real equality and the shared finite indexing of the two matrices.",
+      "hypotheses": "Both matrices are symmetric and nonnegative, so the pointwise zeros agree with absent undirected edges.",
+      "nonvacuity": "When every original entry is zero the implication forces every new entry to be zero.",
+      "quantifiers": "The zero implication ranges over every ordered pair of finite vertices, for the chosen u.",
+      "scope_and_credit": "The support restriction is explicit in the printed question and is not implied merely by Loewner comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero matrix has count zero; a two-vertex unit edge counts one rather than two.",
+      "clause": "support",
+      "conclusion": "The count is at most C times n divided by epsilon squared without a logarithmic or dimension factor.",
+      "definitions": "qCutEdges counts just the strict upper triangle nonzeros and casts their cardinality to the reals.",
+      "dependencies": "Finite filtering and cardinality give the count named supp in Definition 2.1.",
+      "hypotheses": "Symmetry and zero diagonals guarantee that each undirected coupling is counted once.",
+      "nonvacuity": "The single-edge lower comparison rules out always taking the point with count zero.",
+      "quantifiers": "The edge bound is imposed on the chosen u before making any choice of local dimension.",
+      "scope_and_credit": "The companion Theorem 1.2 keeps a logarithm of n and does not supply this sharper count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first required local dimension is two and already contains the unequal-letter two-site basis word.",
+      "clause": "dimension",
+      "conclusion": "The inequalities hold for every vector in each of the tensor spaces under the claimed result.",
+      "definitions": "A basis word is a function Fin n to Fin p, and an arbitrary state assigns complex amplitudes to all words.",
+      "dependencies": "The tensor coordinates use finite functions and complex numbers without needing an infinite-dimensional tensor space.",
+      "hypotheses": "No normalization or permutation symmetry is assumed for the complex state.",
+      "nonvacuity": "All p at least two give nonempty spaces and allow test vectors with nonzero energy.",
+      "quantifiers": "Every natural p at least two and every complex amplitude function are quantified after the same u.",
+      "scope_and_credit": "Corollary 4.2 allows p equal to n as an equivalent transfer test; the target retains the original every-p form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the word zero one on two sites the unequal-letter orbit contributes two squared differences and the energy is one.",
+      "clause": "swaps",
+      "conclusion": "One half of the squared amplitude difference sum is the real quadratic form of identity minus the swap.",
+      "definitions": "Precomposition by Equiv.swap interchanges the two positions of a word and is an involution.",
+      "dependencies": "The correspondence uses finite norm sums and the unitary, self-adjoint action of a transposition.",
+      "hypotheses": "Each original and new matrix uses the same swap action in the same complex coordinates.",
+      "nonvacuity": "The Lean replay gives zero energy for zero weights and nonzero energy for the one-edge witness.",
+      "quantifiers": "For each allowed p and each state the energy sums over all unordered site pairs and all basis words.",
+      "scope_and_credit": "Li Definitions 2.2 and 2.4 give the action and Lemma 3.2 gives the energy identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector gives equality and the single-excitation basis word detects deletion of the only edge.",
+      "clause": "lower",
+      "conclusion": "The lower inequality for each complex vector is equivalent to positive semidefiniteness of that difference.",
+      "definitions": "The lower operator difference is H_u minus one minus epsilon times H_w in quadratic form.",
+      "dependencies": "The half-squared swap identity gives the exact form with no hidden eigenvector or normalization condition.",
+      "hypotheses": "Both Hamiltonians are self-adjoint and one minus epsilon is positive for admissible epsilon.",
+      "nonvacuity": "At unit edge weight and epsilon one half the retained energy cannot be zero.",
+      "quantifiers": "For every p and psi, the first inequality constrains the same u already chosen for the given input.",
+      "scope_and_credit": "The lower inequality is one half of the simultaneous Loewner requirement in the fixed edition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weights force zero output, so the two form bounds agree on the zero graph.",
+      "clause": "upper",
+      "conclusion": "The real energy upper inequality expresses positive semidefiniteness of the upper difference.",
+      "definitions": "The upper operator difference is one plus epsilon times H_w minus H_u.",
+      "dependencies": "The same exact tensor-to-energy correspondence proves both operator order directions.",
+      "hypotheses": "The coefficient is one plus epsilon, with the same epsilon used in the lower side and support bound.",
+      "nonvacuity": "On a single edge with nonzero swap energy, doubling that edge violates the upper bound at epsilon one half.",
+      "quantifiers": "The upper inequality also holds for all dimensions and vectors with the same globally chosen reweighting.",
+      "scope_and_credit": "Neither qubit-only sparsification nor simultaneous sparsification with a logarithmic loss proves the complete target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0f1c9325a6c325802588e3cd39029fee2cd9145ecf0bec2d25614f99c1124c3a",
+  "repository": "lean4human/L4H-20261228-062532-6A3F-SimultaneousLinearSizeQuantumCutSparsifiers",
+  "reviewer_operation": "site-review-3sx-7OiMfyc0EOs9epQhkyqC8KAJRpSmZOeqRXAEkpI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The assigned leaf covers Section 15 question (2). The frozen PDF explicitly requires one support-preserving reweighting before all local dimensions and both positive semidefinite comparisons. Definition 2.1 identifies the upper triangle support count and Lemma 3.2 gives the half squared swap energy. The neighboring comparison-constant question has different data and conclusion. The companion paper restates the same question and proves a larger bound with a logarithm, while the fixed-dimension results allow a dimension-dependent constant.",
+  "source_digest": "434f64151bd1fdff50c20832e05b8ba616ada3567843be8b39be0ade45a257eb",
+  "target_id": "proposition"
+}
