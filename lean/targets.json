@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261228-062532-6A3F-SimultaneousLinearSizeQuantumCutSparsifiers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "fa6cc0f415b3c918ae93e1419dc3ef65e208b6ff145f047b89b1ed931b1b4773",
+      "source": {
+        "revision": "ce5f9e7ac1dba7f266cc7220669cbfd6f9926041",
+        "path": "README.md",
+        "sha256": "434f64151bd1fdff50c20832e05b8ba616ada3567843be8b39be0ade45a257eb",
+        "authors": [
+          "Yifeng Li"
+        ],
+        "locator": "Section 15, page 32, question (2)",
+        "prior_credit": "Basu, Brakensiek, Kothari and Putterman asked for linear size in the qubit setting. Koide and Li obtained bounds that are linear at fixed dimension. Li also gave one construction for all dimensions with a logarithmic factor."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is there an absolute $C>0$ such that for every integer $n\\ge2$, every weight $w$ on $[n]$ and every $0<\\varepsilon<1$, one can choose a weight $u$ on $[n]$ with $u_{ij}=0$ whenever $w_{ij}=0$ and $|\\{(i,j):i<j,\\ u_{ij}\\ne0\\}|\\le Cn/\\varepsilon^2$, so that the same $u$ satisfies $(1-\\varepsilon)H_w^{(p)}\\preceq H_u^{(p)}\\preceq (1+\\varepsilon)H_w^{(p)}$ for every integer $p\\ge2$?",
+          "title": "Linear size quantum cut sparsifiers for all local dimensions at once",
+          "value": "This asks whether one sparse set of pair interactions can preserve the energy of every quantum state even as the number of levels at each site grows."
+        },
+        "zh": {
+          "statement": "是否存在绝对常数 $C>0$，使得对每个整数 $n\\ge2$、每个 $[n]$ 上的权矩阵 $w$ 和每个 $0<\\varepsilon<1$，都能在 $[n]$ 上选出一个权矩阵 $u$，满足当 $w_{ij}=0$ 时 $u_{ij}=0$，且 $|\\{(i,j):i<j,\\ u_{ij}\\ne0\\}|\\le Cn/\\varepsilon^2$，并使这同一个 $u$ 对所有整数 $p\\ge2$ 同时满足 $(1-\\varepsilon)H_w^{(p)}\\preceq H_u^{(p)}\\preceq (1+\\varepsilon)H_w^{(p)}$？",
+          "title": "同时适用于所有局部维数的线性规模量子割稀疏图",
+          "value": "这将判定当每个位置的能级数任意增加时，能否用同一组稀疏的两体相互作用近似保留每个量子态的能量。"
+        }
+      }
+    }
+  }
 }
